@@ -1,0 +1,18 @@
+{
+  "name": "letsquiz-root",
+  "version": "1.0.0",
+  "description": "Root runner for LetsQuiz project containing backend and frontend",
+  "scripts": {
+    "install:backend": "npm install --prefix letsquiz2024-himanshu/backend",
+    "install:frontend": "npm install --prefix letsquiz2024-himanshu/frontend --legacy-peer-deps",
+    "install:all": "npm install && npm run install:backend && npm run install:frontend",
+    "dev:backend": "npm run dev --prefix letsquiz2024-himanshu/backend",
+    "dev:frontend": "npm run dev --prefix letsquiz2024-himanshu/frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "npm run build --prefix letsquiz2024-himanshu/frontend",
+    "start": "npm start --prefix letsquiz2024-himanshu/backend"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "REST API",
+    "description": ""
+  },
+  "host": "localhost:3000",
+  "basePath": "/api",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/user": {
+      "get": {
+        "description": "",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Adding new user.",
+            "schema": {
+              "$ref": "#/definitions/AddUser"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/userbyemail": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/valid-email": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/validateUser": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "payload": {
+                  "example": "any"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz": {
+      "get": {
+        "description": "",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Create new Quiz.",
+            "schema": {
+              "$ref": "#/definitions/CreateQuiz"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz-report": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Create Quiz Report.",
+            "schema": {
+              "$ref": "#/definitions/CreateQuizReport"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz-response": {
+      "post": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "obj",
+            "in": "body",
+            "description": "Create Quiz Report.",
+            "schema": {
+              "$ref": "#/definitions/CreateQuizReponse"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz-reports": {
+      "get": {
+        "description": "",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz-reports/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz-all-reports/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/quiz-individual-reports/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AddUser": {
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "example": "Test"
+        },
+        "email": {
+          "type": "string",
+          "example": "test@gmail.com"
+        },
+        "password": {
+          "type": "string",
+          "example": "test"
+        }
+      },
+      "required": [
+        "firstName",
+        "email"
+      ]
+    },
+    "CreateQuizReport": {
+      "type": "object",
+      "properties": {
+        "quiz_id": {
+          "type": "number",
+          "example": 1
+        },
+        "name": {
+          "type": "string",
+          "example": "test"
+        },
+        "email": {
+          "type": "string",
+          "example": "test@gmail.com"
+        },
+        "phone": {
+          "type": "string",
+          "example": "9123456789"
+        },
+        "attend_count": {
+          "type": "string",
+          "example": "1"
+        },
+        "status": {
+          "type": "string",
+          "example": "pass"
+        },
+        "totalPoints": {
+          "type": "number",
+          "example": 20
+        },
+        "points": {
+          "type": "number",
+          "example": 3
+        },
+        "credit": {
+          "type": "number",
+          "example": 2
+        },
+        "totalQuestions": {
+          "type": "number",
+          "example": 10
+        },
+        "attendedQuestions": {
+          "type": "number",
+          "example": 2
+        }
+      }
+    },
+    "CreateQuizReponse": {
+      "type": "object",
+      "properties": {
+        "quiz_id": {
+          "type": "number",
+          "example": 1
+        },
+        "questions_id": {
+          "type": "number",
+          "example": 1
+        },
+        "quiz_report_id": {
+          "type": "number",
+          "example": 1
+        },
+        "response": {
+          "type": "string",
+          "example": ""
+        },
+        "email": {
+          "type": "string",
+          "example": "test@gmail.com"
+        }
+      }
+    },
+    "CreateQuiz": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "example": "test"
+        },
+        "email": {
+          "type": "string",
+          "example": "test@gmail.com"
+        },
+        "title": {
+          "type": "string",
+          "example": "title"
+        },
+        "description": {
+          "type": "string",
+          "example": "desc"
+        },
+        "subject": {
+          "type": "string",
+          "example": "s1"
+        },
+        "grade": {
+          "type": "string",
+          "example": "a"
+        },
+        "video": {
+          "type": "string",
+          "example": ""
+        },
+        "audio": {
+          "type": "string",
+          "example": ""
+        },
+        "image": {
+          "type": "string",
+          "example": ""
+        },
+        "language": {
+          "type": "string",
+          "example": ""
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "example": "qName"
+              },
+              "title": {
+                "type": "string",
+                "example": ""
+              },
+              "description": {
+                "type": "string",
+                "example": ""
+              },
+              "type": {
+                "type": "string",
+                "example": ""
+              },
+              "image": {
+                "type": "string",
+                "example": ""
+              },
+              "audio": {
+                "type": "string",
+                "example": ""
+              },
+              "video": {
+                "type": "string",
+                "example": ""
+              },
+              "timer": {
+                "type": "string",
+                "example": ""
+              },
+              "points": {
+                "type": "string",
+                "example": ""
+              },
+              "tag": {
+                "type": "string",
+                "example": ""
+              },
+              "slider": {
+                "type": "string",
+                "example": ""
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "example": "options1"
+                    },
+                    "audio": {
+                      "type": "string",
+                      "example": "optionsa1"
+                    },
+                    "video": {
+                      "type": "string",
+                      "example": "optionsvi1"
+                    },
+                    "image": {
+                      "type": "string",
+                      "example": "options image1"
+                    },
+                    "selection": {
+                      "type": "string",
+                      "example": "options s1"
+                    }
+                  }
+                }
+              },
+              "answer_options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "example": "a1"
+                    },
+                    "audio": {
+                      "type": "string",
+                      "example": "a1"
+                    },
+                    "video": {
+                      "type": "string",
+                      "example": "vi1"
+                    },
+                    "image": {
+                      "type": "string",
+                      "example": "image1"
+                    },
+                    "selection": {
+                      "type": "string",
+                      "example": "s1"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
